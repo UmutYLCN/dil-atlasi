@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Gramer Kütüphanesi — Dil Atlası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Yan Menü"></aside>
+
+    <div class="workspace">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-body">
+        <div class="section-head">
+          <div>
+            <h1 id="grammar-page-title">Gramer Kuralı Kütüphanesi</h1>
+            <p id="grammar-page-desc"></p>
+          </div>
+          <span class="step-num-pill" id="grammar-count-badge"></span>
+        </div>
+
+        <search class="search-toolbar" aria-label="Gramer Kütüphanesi Filtreleri">
+          <input type="search" id="g-search" class="text-input" placeholder="Gramer kuralı, formül veya örnek ara...">
+          <select id="g-level" class="select-input" aria-label="Seviye"></select>
+          <select id="g-status" class="select-input" aria-label="Öğrenme durumu">
+            <option value="all">Tümü</option>
+            <option value="todo">Öğrenilecekler</option>
+            <option value="done">Öğrendiklerim</option>
+          </select>
+        </search>
+
+        <div class="rule-stack" id="grammar-library-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/gramer.js"></script>
+</body>
+</html>

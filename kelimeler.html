@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Kelime Bankası — Dil Atlası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Yan Menü"></aside>
+
+    <div class="workspace">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-body">
+        <div class="section-head">
+          <div>
+            <h1 id="vocab-page-title">Kelime ve İfade Bankası</h1>
+            <p id="vocab-page-desc"></p>
+          </div>
+          <span class="step-num-pill" id="vocab-result-badge"></span>
+        </div>
+
+        <search class="search-toolbar" aria-label="Kelime Bankası Filtreleri">
+          <input type="search" id="v-search" class="text-input" placeholder="Kelime ara...">
+          <select id="v-level" class="select-input" aria-label="Seviye"></select>
+          <select id="v-step" class="select-input" aria-label="Adım">
+            <option value="all">Tüm adımlar</option>
+          </select>
+          <select id="v-pos" class="select-input" aria-label="Sözcük türü">
+            <option value="all">Tüm türler</option>
+            <option value="isim">İsim</option>
+            <option value="fiil">Fiil</option>
+            <option value="sıfat">Sıfat</option>
+            <option value="zarf">Zarf</option>
+            <option value="kalıp / ifade">Kalıp / İfade</option>
+            <option value="phrasal / deyim">Phrasal Verb / Deyim</option>
+            <option value="edat">Edat &amp; Bağlaç</option>
+          </select>
+          <select id="v-status" class="select-input" aria-label="Durum">
+            <option value="all">Tümü</option>
+            <option value="todo">Öğrenilecekler</option>
+            <option value="done">Öğrendiklerim</option>
+          </select>
+        </search>
+
+        <div class="vocab-grid-wide" id="vocab-grid"></div>
+
+        <div class="load-more-bar">
+          <span id="vocab-showing-info"></span>
+          <button type="button" class="btn" id="vocab-more-btn">Daha fazla kelime göster (+150)</button>
+        </div>
+
+        <section class="counts-section" aria-labelledby="counts-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="counts-heading">Net Kelime Sayısı Dökümü</h2>
+              <p>Her adıma düşen kesin kelime sayısı ve kümülatif toplam.</p>
+            </div>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="step-counts-caption" class="table-wrapper">
+            <table class="data-table step-counts-table">
+              <caption id="step-counts-caption">Adım Boyunca Net Kelime ve Gramer Dağılımı</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Adım</th>
+                  <th scope="col">Seviye</th>
+                  <th scope="col">Gramer</th>
+                  <th scope="col">Bu Adımdaki Kelime</th>
+                  <th scope="col">Kümülatif Toplam</th>
+                </tr>
+              </thead>
+              <tbody id="counts-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/kelimeler.js"></script>
+</body>
+</html>

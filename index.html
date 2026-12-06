@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Dil Atlası — Bilişsel Dil Yol Haritası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Yan Menü"></aside>
+
+    <div class="workspace">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-body">
+        <section class="hero-band" aria-labelledby="hero-heading">
+          <div>
+            <h1 id="hero-heading">Dil Atlası</h1>
+            <p class="hero-desc"></p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" id="continue-cta" href="adim.html?s=1">1. Adımdan başla</a>
+              <a class="btn" id="vocab-cta" href="kelimeler.html">Kelime Bankasını aç</a>
+              <a class="btn" id="grammar-cta" href="gramer.html">Gramer Kurallarını incele</a>
+            </div>
+          </div>
+
+          <div class="hero-ledger" aria-label="Müfredat Özeti">
+            <div class="ledger-row">
+              <span class="ledger-label">Toplam çalışma adımı</span>
+              <span class="ledger-val" id="ledger-steps"></span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-label">Eksiksiz dilbilgisi müfredatı</span>
+              <span class="ledger-val" id="ledger-grammar"></span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-label">Sitedeki net kelime ve kalıp</span>
+              <span class="ledger-val" id="ledger-vocab"></span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-label">Haftada 1 adımla hedef süre</span>
+              <span class="ledger-val" id="ledger-time"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="pillars-strip" id="pillars-strip" aria-label="Temel Edinim İlkeleri"></section>
+
+        <section aria-labelledby="roadmap-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="roadmap-heading">Yol Haritası</h2>
+              <p id="roadmap-sub"></p>
+            </div>
+          </div>
+
+          <nav class="filter-strip" id="level-filter-strip" aria-label="Seviye Filtresi"></nav>
+
+          <div id="roadmap-phases"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/index.js"></script>
+</body>
+</html>

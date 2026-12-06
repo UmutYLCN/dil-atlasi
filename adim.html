@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Adım Çalışma Odası — Dil Atlası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Yan Menü"></aside>
+
+    <div class="workspace">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-body">
+        <section class="study-header-card" id="step-header-card" aria-labelledby="step-title"></section>
+
+        <div class="study-room-grid">
+          <section aria-labelledby="step-grammar-heading">
+            <div class="section-head">
+              <div>
+                <h2 id="step-grammar-heading">Bu Adımın Gramer Kuralları</h2>
+                <p id="step-grammar-sub"></p>
+              </div>
+            </div>
+            <div class="rule-stack" id="step-grammar-list"></div>
+            <section class="ai-cards-stack" id="step-ai-stack" aria-label="AI Pratik Kartları"></section>
+            <section class="step-resources-box" id="step-resources-box" aria-labelledby="step-res-heading"></section>
+          </section>
+
+          <aside class="vocab-dock" aria-labelledby="step-vocab-heading">
+            <div class="vocab-dock-head">
+              <div class="step-tile-top">
+                <h2 id="step-vocab-heading">Adım Kelime Havuzu</h2>
+                <span id="step-vocab-counter"></span>
+              </div>
+              <search class="search-toolbar">
+                <input type="search" id="step-vocab-search" class="text-input" placeholder="Bu adımda kelime ara..." aria-label="Bu adımın kelimelerinde ara">
+              </search>
+              <button type="button" class="btn" id="mark-all-step-vocab">Bu adımdaki tüm kelimeleri işaretle</button>
+            </div>
+            <div class="vocab-dock-scroll" id="step-vocab-list"></div>
+          </aside>
+        </div>
+
+        <nav class="step-pager" id="step-pager" aria-label="Adımlar Arası Geçiş"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/adim.js"></script>
+</body>
+</html>

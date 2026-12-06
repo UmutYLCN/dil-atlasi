@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Sıfır Hata Kelime Sınavı — Dil Atlası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Yan Menü"></aside>
+
+    <div class="workspace">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-body">
+        <div class="exam-shell">
+          <div class="section-head">
+            <div>
+              <h1 id="exam-heading">Sıfır Hata Kelime Sınavı</h1>
+              <p id="exam-subtitle"></p>
+            </div>
+            <div class="controls-row">
+              <select id="exam-step-select" class="select-input" aria-label="Sınav adımı seç"></select>
+            </div>
+          </div>
+
+          <div class="exam-mode-bar" aria-label="Çalışma Modu ve Yön">
+            <div class="exam-mode-group" role="group" aria-label="Çalışma Modu">
+              <button type="button" class="btn quiz-mode-btn" data-quiz-mode="exam" aria-pressed="true">Sıfır Hata Sınavı</button>
+              <button type="button" class="btn quiz-mode-btn" data-quiz-mode="review" aria-pressed="false">Tekrar Modu</button>
+              <button type="button" class="btn quiz-mode-btn" data-quiz-mode="weak" aria-pressed="false"><span>Zayıf Kelimeler (<span id="weak-count-badge">0</span>)</span></button>
+            </div>
+            <div class="exam-mode-group" role="group" aria-label="Soru Yönü">
+              <button type="button" class="btn quiz-dir-btn" data-quiz-dir="en-tr" id="dir-btn-target-tr" aria-pressed="true">EN → TR</button>
+              <button type="button" class="btn quiz-dir-btn" data-quiz-dir="tr-en" id="dir-btn-tr-target" aria-pressed="false">TR → EN</button>
+            </div>
+          </div>
+
+          <div class="exam-stats-bar" aria-label="Sınav İstatistikleri">
+            <div class="exam-stat">
+              <span class="exam-stat-label">Mevcut Seri</span>
+              <span class="exam-stat-val" id="stat-current">0 / 0</span>
+            </div>
+            <div class="exam-stat">
+              <span class="exam-stat-label">Kalan Kelime</span>
+              <span class="exam-stat-val" id="stat-left">0</span>
+            </div>
+            <div class="exam-stat">
+              <span class="exam-stat-label">En İyi Serin</span>
+              <span class="exam-stat-val" id="stat-best">0</span>
+            </div>
+            <div class="exam-stat">
+              <span class="exam-stat-label">Deneme Sayısı</span>
+              <span class="exam-stat-val" id="stat-attempts">1</span>
+            </div>
+          </div>
+
+          <progress id="exam-progress" max="100" value="0" aria-label="Sınav ilerlemesi"></progress>
+
+          <section class="exam-card" id="exam-card" aria-live="polite">
+            <div class="exam-word-block">
+              <div class="exam-pos-row">
+                <span id="exam-word-pos">kelime</span>
+                <span id="exam-word-level">A1</span>
+              </div>
+              <div class="exam-word-row">
+                <div class="exam-word" id="exam-word" lang="en">...</div>
+                <button type="button" class="speak-btn speak-btn-md" id="exam-speak-btn" data-speak="" data-speak-lang="en" aria-label="Telaffuzu dinle" aria-pressed="false" title="Sesli dinle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                </button>
+              </div>
+              <div class="exam-forms" id="exam-word-forms" lang="en" hidden></div>
+            </div>
+
+            <form class="exam-form" id="exam-form">
+              <label for="exam-answer-input" class="nav-group-label exam-input-label" id="exam-input-label">Türkçe anlamını yaz ve Enter'a bas</label>
+              <input
+                type="text"
+                id="exam-answer-input"
+                class="exam-input"
+                placeholder="Türkçe karşılığını yaz..."
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+              >
+              <div class="exam-actions">
+                <button type="submit" class="btn btn-primary" id="exam-submit-btn">Kontrol et (Enter)</button>
+                <button type="button" class="btn" id="exam-giveup-btn">Bilmiyorum (Sıfırla)</button>
+              </div>
+            </form>
+
+            <div class="exam-feedback" id="exam-feedback"></div>
+
+            <div class="exam-fail-box" id="exam-review-miss-box" hidden>
+              <span class="exam-stat-label">Yanlış — Tekrar Kuyruğuna Eklendi</span>
+              <div id="miss-user-answer"></div>
+              <div class="exam-correct-answer" id="miss-correct-answer"></div>
+              <p class="setting-group-desc exam-fail-desc">Bu kelime zayıf kelimelerine eklendi ve birkaç soru sonra tekrar sorulacak.</p>
+              <div class="exam-actions exam-fail-actions">
+                <button type="button" class="btn btn-primary" id="exam-continue-btn">Devam Et (Enter)</button>
+              </div>
+            </div>
+
+            <div class="exam-fail-box" id="exam-empty-weak-box" hidden>
+              <span class="exam-stat-label">Zayıf Kelime Listesi Temiz</span>
+              <div class="exam-correct-answer">Tekrar bekleyen zayıf kelimen yok!</div>
+              <p class="setting-group-desc exam-fail-desc">Sınav veya Tekrar Modunda yanlış yaptığın kelimeler burada otomatik birikir.</p>
+              <div class="exam-actions exam-fail-actions">
+                <button type="button" class="btn btn-primary" id="empty-go-review-btn">Tekrar Moduna Geç</button>
+                <button type="button" class="btn" id="empty-go-exam-btn">Sıfır Hata Sınavına Dön</button>
+              </div>
+            </div>
+
+            <div class="exam-fail-box" id="exam-fail-box" hidden>
+              <span class="exam-stat-label">Yandın — Sıfır Hata Kuralı Devrede</span>
+              <div id="fail-user-answer"></div>
+              <div class="exam-correct-answer" id="fail-correct-answer"></div>
+              <p class="setting-group-desc exam-fail-desc">Seri 0'a sıfırlandı. Kelimeler yeniden karıştırılıp en baştan başlayacak.</p>
+              <div class="exam-actions exam-fail-actions">
+                <button type="button" class="btn btn-primary" id="exam-restart-btn">En Baştan Başla (Enter)</button>
+              </div>
+            </div>
+
+            <div class="exam-fail-box" id="exam-win-box" hidden>
+              <span class="exam-stat-label">Tebrikler — Tamamlandı!</span>
+              <div class="exam-correct-answer" id="win-title"></div>
+              <p class="setting-group-desc exam-fail-desc"></p>
+              <div class="exam-actions exam-fail-actions">
+                <a class="btn btn-primary" id="win-next-link" href="index.html">Sonraki Adıma Geç</a>
+                <button type="button" class="btn" id="win-replay-btn">Tekrar Çöz</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/test.js"></script>
+</body>
+</html>

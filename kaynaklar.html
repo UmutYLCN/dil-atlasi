@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Girdi &amp; Pratik Kaynakları — Dil Atlası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Yan Menü"></aside>
+
+    <div class="workspace">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-body">
+        <div class="section-head">
+          <div>
+            <h1>Girdi &amp; Pratik Kaynak Kütüphanesi</h1>
+            <p>Anlaşılabilir girdi (i+1) ilkelerine göre seçilmiş ücretsiz okuma, dinleme, dikte, shadowing, film klipleri ve gramer test platformları.</p>
+          </div>
+          <span class="step-num-pill" id="res-count-badge"></span>
+        </div>
+
+        <section class="playphrase-bar" aria-labelledby="playphrase-heading">
+          <h2 id="playphrase-heading">Film Kliplerinde Hızlı İfade Ara (PlayPhrase.me)</h2>
+          <form class="playphrase-form" id="playphrase-form">
+            <input type="search" id="playphrase-input" class="text-input" placeholder="İfade ara..." aria-label="Filmlerde aranacak ifade" required>
+            <button type="submit" class="btn btn-primary">Filmlerde ara</button>
+          </form>
+        </section>
+
+        <nav class="filter-strip" aria-label="Kaynak Kategorisi Filtresi">
+          <button type="button" class="btn res-cat-btn" data-cat="all" aria-pressed="true" id="cat-btn-all">Tümü</button>
+          <button type="button" class="btn res-cat-btn" data-cat="dinleme" aria-pressed="false" id="cat-btn-dinleme">Dinleme &amp; Dikte</button>
+          <button type="button" class="btn res-cat-btn" data-cat="konusma" aria-pressed="false" id="cat-btn-konusma">Konuşma &amp; Shadowing</button>
+          <button type="button" class="btn res-cat-btn" data-cat="okuma" aria-pressed="false" id="cat-btn-okuma">Okuma &amp; Haber</button>
+          <button type="button" class="btn res-cat-btn" data-cat="film" aria-pressed="false" id="cat-btn-film">Film &amp; Gerçek Bağlam</button>
+          <button type="button" class="btn res-cat-btn" data-cat="test" aria-pressed="false" id="cat-btn-test">Test &amp; Alıştırma</button>
+        </nav>
+
+        <div class="resources-grid" id="resources-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/kaynaklar.js"></script>
+</body>
+</html>
